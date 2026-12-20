@@ -27,7 +27,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--ligne);border-radius:
 #code{letter-spacing:6px;font-size:22px;text-align:center}
 /* Portail */
 #portail{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 57px)}
-nav{background:var(--carte);border-right:1px solid var(--ligne);padding:14px 10px}
+nav{background:var(--carte);border-right:2px solid var(--encartb);padding:14px 10px}
 nav .titre-toc{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.05em;margin:0 10px 8px}
 nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;color:var(--txt2);text-decoration:none;font-size:15px;cursor:pointer}
 nav a.racine{color:var(--txt);font-weight:600;flex:1;min-width:0;padding-left:4px}
@@ -63,7 +63,8 @@ button#btnNouveautes:hover{background:#efe3c8}
 #nouveautes a{color:var(--txt);cursor:pointer;text-decoration:underline;text-decoration-color:var(--ligne)}
 #nouveautes a:hover{text-decoration-color:var(--txt2)}
 #nouveautes .q{color:var(--txt2)}
-main .fil{font-size:13px;color:var(--txt2);margin-bottom:14px}
+main .fil{display:none}
+.entete{margin-bottom:14px}
 .doc{background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;margin-bottom:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .doc .info{flex:1;min-width:200px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
 .doc .t{font-weight:500}
@@ -84,26 +85,26 @@ button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pa{font-size:12px;color:#a32d2d;margin-top:12px}
 /* Calendrier */
 #calendrier{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:11;overflow:auto}
-#calendrier .panneau{background:var(--carte);border-radius:12px;padding:16px 18px;width:100%;max-width:1000px}
+#calendrier .panneau{background:var(--carte);border-radius:12px;padding:16px 18px;width:100%;max-width:1600px;min-height:calc(100vh - 32px);display:flex;flex-direction:column}
 #calendrier .barre-cal{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 #calendrier .barre-cal h2{flex:1;margin:0;font-size:20px;text-align:center}
 #calendrier .fleche{font-size:18px;line-height:1;padding:6px 12px}
-.grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ligne);border-left:1px solid var(--ligne)}
+.grille{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(100px,1fr);border-top:1px solid var(--ligne);border-left:1px solid var(--ligne)}
 .grille .jsem{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--txt2);padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
-.grille .case{min-height:100px;padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);min-width:0}
+.grille .case{padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);min-width:0}
 .grille .case.hors{background:var(--fond)}
-.grille .case.auj{background:#fbd7ae}
-.grille .num{font-weight:600;font-size:13px}
+.grille .case.auj{background:#f9e4cd}
+.grille .num{font-weight:600;font-size:14px}
 .seance{margin-top:4px;overflow-wrap:anywhere}
-.seance img{width:44px;height:44px;object-fit:contain;display:block;margin:2px auto}
-.seance .st{font-weight:600;font-size:12.5px;line-height:1.25}
-.seance .sc{color:var(--txt2);font-size:12px;line-height:1.25}
+.seance img{width:clamp(40px, 6vh, 64px);height:clamp(40px, 6vh, 64px);object-fit:contain;display:block;margin:2px auto}
+.seance .st{font-weight:600;font-size:13.5px;line-height:1.25}
+.seance .sc{color:var(--txt2);font-size:13px;line-height:1.25}
 .seance.annulee .st{color:#a32d2d}
 .seance .st.secours{display:none}
 .seance.sans-logo .st.secours{display:block}
 .liste-cal{display:none}
 .liste-cal .lj{display:flex;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ligne)}
-.liste-cal .lj.auj{background:#fbd7ae}
+.liste-cal .lj.auj{background:#f9e4cd}
 .liste-cal .ld{width:120px;flex:none;font-weight:600;font-size:14px}
 .liste-cal .ls{flex:1;display:flex;flex-wrap:wrap;gap:12px}
 .liste-cal .seance{display:flex;align-items:center;gap:8px;margin:0;text-align:left}
@@ -115,7 +116,7 @@ button#prochaine:hover{border-color:var(--txt2)}
 #visionneuse iframe{flex:1;border:0;border-radius:8px;background:#fff;width:100%}
 @media (max-width:720px){
 #portail{grid-template-columns:1fr}
-nav{border-right:0;border-bottom:1px solid var(--ligne)}
+nav{border-right:0;border-bottom:2px solid var(--encartb)}
 main{padding:16px}
 header .qui{display:none}
 .entete{flex-direction:column;gap:6px}
@@ -124,6 +125,7 @@ button#prochaine{margin-left:0;max-width:none}
 .grille{display:none}
 .liste-cal{display:block}
 #calendrier{padding:8px}
+#calendrier .panneau{min-height:0}
 }
 </style>
 </head>
