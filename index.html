@@ -13,7 +13,8 @@ header .haut{max-width:var(--largeur);margin:0 auto;padding-right:20px;display:g
 header .marque{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px}
 header .logo-dojo{height:140px;width:auto;mix-blend-mode:multiply}
 header h1{font-size:24px;font-weight:600;line-height:1.2;margin:0;text-align:center}
-header .compte{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+header .compte{display:flex;flex-direction:column;align-items:center;gap:6px}
+header h1 .ligne2{display:block}
 header .qui{font-size:13px;color:var(--txt2)}
 header .compte button{font-size:13px;padding:5px 10px}
 button,.bouton{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
@@ -149,7 +150,7 @@ button#prochaine{order:3;flex-basis:100%}
 <div class="haut">
 <div class="marque">
 <img class="logo-dojo" src="logo-dojo.png" alt="Seiryukan kyudo" onerror="this.remove()">
-<h1>Seiryukan — Laboratoire</h1>
+<h1>Seiryukan<span class="ligne2">Laboratoire</span></h1>
 </div>
 <button class="cache" id="prochaine" title="Voir le calendrier du mois"></button>
 <section id="nouveautes" class="cache">
