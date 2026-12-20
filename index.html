@@ -8,7 +8,7 @@
 :root{--entete:#fbfaf6;--encart:#f6eedb;--encartb:#e6d9bb;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
-header{background:var(--entete);border-bottom:1px solid var(--ligne);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:var(--entete);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:18px;font-weight:600;margin:0;flex:1}
 header .qui{font-size:14px;color:var(--txt2)}
 button,.bouton{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
@@ -48,7 +48,7 @@ main h2{font-size:20px;margin:0 0 4px}
 .entete .titres{flex:1;min-width:0}
 .tri{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tri select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt)}
-#bandeau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 20px;background:var(--entete);border-bottom:1px solid var(--ligne)}
+#bandeau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:4px 20px 14px;background:var(--entete);border-bottom:2px solid var(--encartb)}
 #bandeau:not(:has(> :not(.cache))){display:none}
 #nouveautes{background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px;width:fit-content;max-width:100%}
 #nouveautes .tn{font-size:13px;font-weight:600;margin:0 0 6px}
@@ -64,10 +64,11 @@ button#btnNouveautes:hover{background:#efe3c8}
 #nouveautes a:hover{text-decoration-color:var(--txt2)}
 #nouveautes .q{color:var(--txt2)}
 main .fil{font-size:13px;color:var(--txt2);margin-bottom:14px}
-.doc{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.doc .info{flex:1;min-width:200px}
+.doc{background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;margin-bottom:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.doc .info{flex:1;min-width:200px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
 .doc .t{font-weight:500}
 .doc .s{font-size:13px;color:var(--txt2)}
+.doc button,.doc .bouton{padding:4px 12px;font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:6px}
 .badge.lecture{background:var(--attf);color:var(--att)}
 .badge.dl{background:var(--okf);color:var(--ok)}
@@ -91,7 +92,7 @@ button#prochaine:hover{border-color:var(--txt2)}
 .grille .jsem{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--txt2);padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
 .grille .case{min-height:100px;padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);min-width:0}
 .grille .case.hors{background:var(--fond)}
-.grille .case.auj{background:#fbf6ea}
+.grille .case.auj{background:#fbd7ae}
 .grille .num{font-weight:600;font-size:13px}
 .seance{margin-top:4px;overflow-wrap:anywhere}
 .seance img{width:44px;height:44px;object-fit:contain;display:block;margin:2px auto}
@@ -102,7 +103,7 @@ button#prochaine:hover{border-color:var(--txt2)}
 .seance.sans-logo .st.secours{display:block}
 .liste-cal{display:none}
 .liste-cal .lj{display:flex;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ligne)}
-.liste-cal .lj.auj{background:#fbf6ea}
+.liste-cal .lj.auj{background:#fbd7ae}
 .liste-cal .ld{width:120px;flex:none;font-weight:600;font-size:14px}
 .liste-cal .ls{flex:1;display:flex;flex-wrap:wrap;gap:12px}
 .liste-cal .seance{display:flex;align-items:center;gap:8px;margin:0;text-align:left}
@@ -408,9 +409,9 @@ var boutons = '';
 if (d.voir) boutons += '<button data-voir="' + i + '">Voir</button> ';
 if (d.ouvrir) boutons += '<a class="bouton" target="_blank" rel="noopener" href="' + esc(d.ouvrir) + '">' +
 (d.externe ? 'Ouvrir le lien' : 'Ouvrir / télécharger') + '</a>';
-var sous = [d.type, d.ajoute ? 'Ajouté le ' + dateFr(d.ajoute) : '', d.remarque].filter(Boolean).map(esc).join(' · ');
-return '<div class="doc"><div class="info"><div class="t">' + esc(d.titre) + '</div>' +
-(sous ? '<div class="s">' + sous + '</div>' : '') + '</div>' + badge + boutons + '</div>';
+var sous = [d.type, d.remarque].filter(Boolean).map(esc).join(' · ');
+return '<div class="doc"><div class="info"><span class="t">' + esc(d.titre) + '</span>' +
+(sous ? '<span class="s">' + sous + '</span>' : '') + '</div>' + badge + boutons + '</div>';
 }).join('');
 Array.prototype.forEach.call($('liste').querySelectorAll('[data-voir]'), function(b){
 b.onclick = function(){ var d = docs[Number(b.getAttribute('data-voir'))]; voir(d); };
