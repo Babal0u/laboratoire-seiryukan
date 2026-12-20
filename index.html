@@ -34,7 +34,8 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--ligne);border-radius:
 /* Portail */
 #portail{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 200px);max-width:var(--largeur);margin:0 auto}
 nav{background:var(--carte);border-right:2px solid var(--encartb);padding:14px 10px}
-nav .titre-toc{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.05em;margin:0 10px 8px}
+nav .titre-toc{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.05em;margin:0 10px 4px}
+nav .sep-toc{border-top:2px solid var(--encartb);margin:16px 4px 14px}
 nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;color:var(--txt2);text-decoration:none;font-size:15px;cursor:pointer}
 nav a.racine{color:var(--txt);font-weight:600;flex:1;min-width:0;padding-left:4px}
 nav a.enfant{padding-left:38px}
@@ -360,7 +361,7 @@ return '<a class="' + classe + '" data-code="' + esc(t.code) + '"><span>' + esc(
 
 function dessinerToc(){
 var fermes = lireReglage(CLE_TOC_FERMES, []);
-var h = '';
+var h = '<div class="titre-toc">Ressources</div>';
 racines().forEach(function(r){
 var sous = enfants(r.code);
 var ferme = sous.length > 0 && fermes.indexOf(r.code) >= 0;
@@ -379,9 +380,16 @@ h += '</div>';
 }
 h += '</div>';
 });
+h += '<div class="sep-toc"></div><div class="titre-toc">Vie du dôjô</div>';
+VIE_DOJO.forEach(function(v){
+h += '<div class="ligne-racine"><span class="chevron"></span><a class="racine" data-vie="' + v.cle + '"><span>' + esc(v.titre) + '</span></a></div>';
+});
 $('toc').innerHTML = h;
-Array.prototype.forEach.call($('toc').querySelectorAll('a'), function(a){
+Array.prototype.forEach.call($('toc').querySelectorAll('a[data-code]'), function(a){
 a.onclick = function(){ choisir(a.getAttribute('data-code'), true); };
+});
+Array.prototype.forEach.call($('toc').querySelectorAll('a[data-vie]'), function(a){
+a.onclick = function(){ choisirVie(a.getAttribute('data-vie')); };
 });
 Array.prototype.forEach.call($('toc').querySelectorAll('button[data-bascule]'), function(b){
 b.onclick = function(){ basculerRubrique(b.getAttribute('data-bascule')); };
@@ -401,6 +409,27 @@ if (fermer) fermes.push(code);
 ecrireReglage(CLE_TOC_FERMES, fermes);
 }
 
+/* Sections « Vie du dôjô » : pour l'instant, une page d'attente. */
+var VIE_DOJO = [
+{ cle: 'taikai', titre: 'Résultats des taikai' },
+{ cle: 'shinsa', titre: 'Résultats des shinsa' },
+{ cle: 'thematiques', titre: 'Séances thématiques' },
+{ cle: 'yuzu', titre: 'Billets de Yuzu' }
+];
+function choisirVie(cle){
+var v = VIE_DOJO.filter(function(x){ return x.cle === cle; })[0];
+if (!v) return;
+courant = null;
+Array.prototype.forEach.call($('toc').querySelectorAll('a'), function(a){
+a.classList.toggle('actif', a.getAttribute('data-vie') === cle);
+});
+$('titreSection').textContent = v.titre;
+$('fil').textContent = '';
+montrer('blocTri', false);
+$('liste').innerHTML = '<div class="vide">Cette section arrive bientôt.</div>';
+if (window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+}
+
 function choisir(code, defiler){
 /* Section sans document propre (seulement des sous-sections) : on ouvre sa première sous-section. */
 if (!docsDe(code).length) {
@@ -408,6 +437,7 @@ var sous = enfants(code);
 if (sous.length) { choisir(sous[0].code, defiler); return; }
 }
 courant = code;
+montrer('blocTri', true);
 var c = codes(), t = c[code];
 var racine = t;
 while (racine && racine.parent && c[racine.parent]) racine = c[racine.parent];
