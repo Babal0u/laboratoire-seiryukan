@@ -48,11 +48,13 @@ main h2{font-size:20px;margin:0 0 4px}
 .entete .titres{flex:1;min-width:0}
 .tri{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tri select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt)}
-#nouveautes{background:#fbf6ea;border-bottom:1px solid var(--ligne);padding:12px 20px}
+#bandeau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 20px;border-bottom:1px solid var(--ligne)}
+#bandeau:not(:has(> :not(.cache))){display:none}
+#nouveautes{background:#fbf6ea;border:1px solid var(--ligne);border-radius:10px;padding:10px 16px;width:fit-content;max-width:100%}
 #nouveautes .tn{font-size:14px;font-weight:600;margin:0 0 6px}
 button#btnNouveautes{border:0;background:none;padding:2px 6px 2px 0;display:inline-flex;align-items:center;gap:6px;color:var(--txt);cursor:pointer;border-radius:6px}
 button#btnNouveautes:hover{background:#f3ebd6}
-#nouveautes.ferme{padding-top:8px;padding-bottom:8px}
+#nouveautes.ferme{padding-top:6px;padding-bottom:6px}
 #nouveautes.ferme .tn{margin:0}
 #nouveautes.ferme ul{display:none}
 #nouveautes:not(.ferme) #nbNouveautes{display:none}
@@ -71,12 +73,14 @@ main .fil{font-size:13px;color:var(--txt2);margin-bottom:14px}
 .badge.dl{background:var(--okf);color:var(--ok)}
 .vide{color:var(--txt2);font-size:15px;padding:20px 0}
 /* Prochaine séance */
-button#prochaine{display:flex;align-items:center;gap:10px;border:1px solid var(--ligne);background:var(--fond);border-radius:10px;padding:6px 12px;text-align:left;white-space:normal;max-width:440px;line-height:1.3}
+button#prochaine{display:flex;flex-direction:column;align-items:center;gap:2px;margin-left:auto;border:1px solid var(--ligne);background:var(--carte);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;max-width:300px;line-height:1.3}
 button#prochaine:hover{border-color:var(--txt2)}
-#prochaine img{width:34px;height:34px;object-fit:contain;flex:none}
-#prochaine .pl{display:block;font-size:12px;color:var(--txt2)}
-#prochaine .pd{display:block;font-size:14px}
-#prochaine .pa{display:block;font-size:12px;color:#a32d2d}
+#prochaine .pl{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.04em}
+#prochaine .pd{font-size:15px;font-weight:600}
+#prochaine .pt{font-size:14px}
+#prochaine .pc{font-size:13px;color:var(--txt2)}
+#prochaine img{width:48px;height:48px;object-fit:contain;margin-top:4px}
+#prochaine .pa{font-size:12px;color:#a32d2d;margin-top:4px}
 /* Calendrier */
 #calendrier{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:11;overflow:auto}
 #calendrier .panneau{background:var(--carte);border-radius:12px;padding:16px 18px;width:100%;max-width:1000px}
@@ -114,7 +118,8 @@ nav{border-right:0;border-bottom:1px solid var(--ligne)}
 main{padding:16px}
 header .qui{display:none}
 .entete{flex-direction:column;gap:6px}
-button#prochaine{order:3;flex-basis:100%;max-width:none}
+#bandeau{flex-direction:column;align-items:stretch;padding:12px 16px}
+button#prochaine{margin-left:0;max-width:none}
 .grille{display:none}
 .liste-cal{display:block}
 #calendrier{padding:8px}
@@ -125,7 +130,6 @@ button#prochaine{order:3;flex-basis:100%;max-width:none}
 
 <header>
 <h1>Seiryukan — Documentation kyudo</h1>
-<button class="cache" id="prochaine" title="Voir le calendrier du mois"></button>
 <span class="qui cache" id="qui"></span>
 <button class="cache" id="btnDeco">Se déconnecter</button>
 </header>
@@ -155,7 +159,8 @@ button#prochaine{order:3;flex-basis:100%;max-width:none}
 </section>
 
 <!-- Portail -->
-<!-- Derniers ajouts -->
+<!-- Bandeau : derniers ajouts à gauche, prochaine séance à droite -->
+<div id="bandeau">
 <section id="nouveautes" class="cache">
 <button class="tn" id="btnNouveautes" aria-expanded="true" aria-controls="listeNouveautes" title="Afficher ou masquer les derniers ajouts">
 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -163,6 +168,8 @@ Derniers ajouts <span class="q" id="nbNouveautes"></span>
 </button>
 <ul id="listeNouveautes"></ul>
 </section>
+<button class="cache" id="prochaine" title="Voir le calendrier du mois"></button>
+</div>
 
 <section id="portail" class="cache">
 <nav id="toc"></nav>
@@ -482,7 +489,7 @@ function listeFr(t){ return t.length < 2 ? t.join('') : t.slice(0, -1).join(', '
 
 /* Logo : si le fichier manque, on affiche le texte à la place. */
 function imgLogo(s){
-return s.logo ? '<img src="' + esc(s.logo) + '" alt="" onerror="this.parentNode.classList.add(\'sans-logo\');this.remove()">' : '';
+return s.logo ? '<img src="' + esc(s.logo) + '" alt="" onerror="if(this.parentNode)this.parentNode.classList.add(\'sans-logo\');this.remove()">' : '';
 }
 
 function chargerCalendrier(){
@@ -497,13 +504,15 @@ dessinerProchaine(r.prochaine);
 function dessinerProchaine(p){
 var h;
 if (!p) {
-h = '<span><span class="pl">Prochaine séance</span><span class="pd">Aucune séance prévue</span></span>';
+h = '<span class="pl">Prochaine séance</span><span class="pt">Aucune séance prévue</span>';
 } else {
-var desc = p.seances.map(function(x){ return x.texte + (x.commentaire ? ' (' + x.commentaire + ')' : ''); }).join(', ');
 var sans = p.sansSeance.map(function(x){ return 'le ' + x.libelle; });
-h = imgLogo(p.seances[0]) + '<span><span class="pl">Prochaine séance</span>' +
-'<span class="pd"><strong>' + esc(p.libelle) + '</strong> : ' + esc(desc) + '</span>' +
-(sans.length ? '<span class="pa">Pas de séance ' + esc(listeFr(sans)) + '</span>' : '') + '</span>';
+h = '<span class="pl">Prochaine séance</span><span class="pd">' + esc(cap(p.libelle)) + '</span>' +
+p.seances.map(function(x){
+return '<span class="pt">' + esc(x.texte) + '</span>' +
+(x.commentaire ? '<span class="pc">' + esc(x.commentaire) + '</span>' : '') + imgLogo(x);
+}).join('') +
+(sans.length ? '<span class="pa">Pas de séance ' + esc(listeFr(sans)) + '</span>' : '');
 }
 $('prochaine').innerHTML = h;
 montrer('prochaine', true);
