@@ -10,6 +10,7 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
 header{background:var(--entete);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:18px;font-weight:600;margin:0;flex:1}
+header .logo-dojo{height:84px;width:auto;mix-blend-mode:multiply;flex:none}
 header .qui{font-size:14px;color:var(--txt2)}
 button,.bouton{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
 button:hover,.bouton:hover{border-color:var(--txt2)}
@@ -48,7 +49,7 @@ main h2{font-size:20px;margin:0 0 4px}
 .entete .titres{flex:1;min-width:0}
 .tri{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tri select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt)}
-#bandeau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:4px 20px 14px;background:var(--entete);border-bottom:2px solid var(--encartb)}
+#bandeau{display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:4px 20px 14px;background:var(--entete);border-bottom:2px solid var(--encartb)}
 #bandeau:not(:has(> :not(.cache))){display:none}
 #nouveautes{background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px;width:fit-content;max-width:100%}
 #nouveautes .tn{font-size:13px;font-weight:600;margin:0 0 6px}
@@ -69,13 +70,14 @@ main .fil{display:none}
 .doc .info{flex:1;min-width:200px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
 .doc .t{font-weight:500}
 .doc .s{font-size:13px;color:var(--txt2)}
+.doc .ico{flex:none;align-self:center;display:inline-flex;color:var(--accent)}
 .doc button,.doc .bouton{padding:4px 12px;font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:6px}
 .badge.lecture{background:var(--attf);color:var(--att)}
 .badge.dl{background:var(--okf);color:var(--ok)}
 .vide{color:var(--txt2);font-size:15px;padding:20px 0}
 /* Prochaine séance */
-button#prochaine{display:flex;flex-direction:column;align-items:center;gap:2px;margin-left:auto;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;max-width:300px;line-height:1.3}
+button#prochaine{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;max-width:300px;line-height:1.3}
 button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pl{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #prochaine .pd{font-size:14px;font-weight:600}
@@ -83,6 +85,8 @@ button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pt{font-size:14px;font-weight:400}
 #prochaine .pc{font-size:13px;color:var(--txt2)}
 #prochaine .pa{font-size:12px;color:#a32d2d;margin-top:12px}
+#prochaine .pv{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--carte);border:1px solid var(--encartb);font-size:13px;font-weight:600;color:var(--accent)}
+button#prochaine:hover .pv{border-color:var(--accent)}
 /* Calendrier */
 #calendrier{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:11;overflow:auto}
 #calendrier .panneau{background:var(--carte);border-radius:12px;padding:16px 18px;width:100%;max-width:1600px;min-height:calc(100vh - 32px);display:flex;flex-direction:column}
@@ -121,7 +125,7 @@ main{padding:16px}
 header .qui{display:none}
 .entete{flex-direction:column;gap:6px}
 #bandeau{flex-direction:column;align-items:stretch;padding:12px 16px}
-button#prochaine{margin-left:0;max-width:none}
+button#prochaine{max-width:none}
 .grille{display:none}
 .liste-cal{display:block}
 #calendrier{padding:8px}
@@ -132,6 +136,7 @@ button#prochaine{margin-left:0;max-width:none}
 <body>
 
 <header>
+<img class="logo-dojo" src="logo-dojo.png" alt="Seiryukan kyudo" onerror="this.remove()">
 <h1>Seiryukan — Laboratoire</h1>
 <span class="qui cache" id="qui"></span>
 <button class="cache" id="btnDeco">Se déconnecter</button>
@@ -411,8 +416,8 @@ var boutons = '';
 if (d.voir) boutons += '<button data-voir="' + i + '">Voir</button> ';
 if (d.ouvrir) boutons += '<a class="bouton" target="_blank" rel="noopener" href="' + esc(d.ouvrir) + '">' +
 (d.externe ? 'Ouvrir le lien' : 'Ouvrir / télécharger') + '</a>';
-var sous = [d.type, d.remarque].filter(Boolean).map(esc).join(' · ');
-return '<div class="doc"><div class="info"><span class="t">' + esc(d.titre) + '</span>' +
+var sous = d.remarque ? esc(d.remarque) : '';
+return '<div class="doc"><div class="info">' + iconeType(d) + '<span class="t">' + esc(d.titre) + '</span>' +
 (sous ? '<span class="s">' + sous + '</span>' : '') + '</div>' + badge + boutons + '</div>';
 }).join('');
 Array.prototype.forEach.call($('liste').querySelectorAll('[data-voir]'), function(b){
@@ -421,6 +426,19 @@ b.onclick = function(){ var d = docs[Number(b.getAttribute('data-voir'))]; voir(
 /* Sur téléphone, la liste est sous la table des matières : on y descend après un clic. */
 if (defiler && window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
 else window.scrollTo(0, 0);
+}
+
+/* ---------- Mini icônes selon le type de document ---------- */
+var ICONES = {
+video: '<rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.5 6v4l3.5-2z" fill="currentColor" stroke="none"/>',
+image: '<rect x="1.5" y="2.5" width="13" height="11" rx="2"/><circle cx="5.5" cy="6" r="1.3"/><path d="M2 12l4-4 3 3 2-2 3.5 3.5"/>',
+lien: '<circle cx="8" cy="8" r="2.6"/><path d="M10.6 8v1.2a1.9 1.9 0 0 0 3.8 0V8a6.4 6.4 0 1 0-2.5 5.1"/>',
+doc: '<path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8.5h5M6 11h5"/>'
+};
+function iconeType(d){
+var t = String(d.type || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+var cle = /video|film/.test(t) ? 'video' : /image|photo/.test(t) ? 'image' : (/lien|site|web/.test(t) || d.externe) ? 'lien' : 'doc';
+return '<span class="ico" title="' + esc(d.type || '') + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[cle] + '</svg></span>';
 }
 
 /* ---------- Tri et derniers ajouts ---------- */
@@ -517,6 +535,7 @@ return imgLogo(x) + '<span class="pt">' + esc(x.texte) + '</span>' +
 }).join('') +
 (sans.length ? '<span class="pa">Pas de séance ' + esc(listeFr(sans)) + '</span>' : '');
 }
+h += '<span class="pv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Calendrier</span>';
 $('prochaine').innerHTML = h;
 montrer('prochaine', true);
 }
