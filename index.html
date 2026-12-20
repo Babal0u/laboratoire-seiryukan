@@ -8,10 +8,13 @@
 :root{--entete:#fbfaf6;--encart:#f6eedb;--encartb:#e6d9bb;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
-header{background:var(--entete);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font-size:18px;font-weight:600;margin:0;flex:1}
-header .logo-dojo{height:84px;width:auto;mix-blend-mode:multiply;flex:none}
-header .qui{font-size:14px;color:var(--txt2)}
+header{background:var(--entete);padding:14px 20px;display:flex;align-items:stretch;gap:20px;border-bottom:2px solid var(--encartb)}
+header .marque{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+header .logo-dojo{height:140px;width:auto;mix-blend-mode:multiply}
+header h1{font-size:15px;font-weight:600;margin:0;text-align:center;white-space:nowrap}
+header .compte{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+header .qui{font-size:13px;color:var(--txt2)}
+header .compte button{font-size:13px;padding:5px 10px}
 button,.bouton{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
 button:hover,.bouton:hover{border-color:var(--txt2)}
 button.principal{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -49,13 +52,12 @@ main h2{font-size:20px;margin:0 0 4px}
 .entete .titres{flex:1;min-width:0}
 .tri{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tri select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt)}
-#bandeau{display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:4px 20px 14px;background:var(--entete);border-bottom:2px solid var(--encartb)}
-#bandeau:not(:has(> :not(.cache))){display:none}
-#nouveautes{background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px;width:fit-content;max-width:100%}
+#nouveautes{flex:1;min-width:0;background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px}
 #nouveautes .tn{font-size:13px;font-weight:600;margin:0 0 6px}
 button#btnNouveautes{border:0;background:none;padding:2px 6px 2px 0;display:inline-flex;align-items:center;gap:6px;color:var(--txt);cursor:pointer;border-radius:6px}
 button#btnNouveautes:hover{background:#efe3c8}
-#nouveautes.ferme{padding-top:6px;padding-bottom:6px}
+
+#nouveautes.ferme{align-self:flex-start}
 #nouveautes.ferme .tn{margin:0}
 #nouveautes.ferme ul{display:none}
 #nouveautes:not(.ferme) #nbNouveautes{display:none}
@@ -67,7 +69,8 @@ button#btnNouveautes:hover{background:#efe3c8}
 main .fil{display:none}
 .entete{margin-bottom:14px}
 .doc{background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;margin-bottom:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.doc .info{flex:1;min-width:200px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
+.doc .info{flex:1;min-width:200px;display:flex;align-items:center;column-gap:10px}
+.doc .txt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;min-width:0}
 .doc .t{font-weight:500}
 .doc .s{font-size:13px;color:var(--txt2)}
 .doc .ico{flex:none;align-self:center;display:inline-flex;color:var(--accent)}
@@ -77,7 +80,7 @@ main .fil{display:none}
 .badge.dl{background:var(--okf);color:var(--ok)}
 .vide{color:var(--txt2);font-size:15px;padding:20px 0}
 /* Prochaine séance */
-button#prochaine{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;max-width:300px;line-height:1.3}
+button#prochaine{flex:none;width:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;line-height:1.3}
 button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pl{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #prochaine .pd{font-size:14px;font-weight:600}
@@ -124,8 +127,12 @@ nav{border-right:0;border-bottom:2px solid var(--encartb)}
 main{padding:16px}
 header .qui{display:none}
 .entete{flex-direction:column;gap:6px}
-#bandeau{flex-direction:column;align-items:stretch;padding:12px 16px}
-button#prochaine{max-width:none}
+header{flex-wrap:wrap;gap:12px;padding:12px 16px}
+header .marque{flex-direction:row;gap:10px}
+header .logo-dojo{height:64px}
+header h1{white-space:normal;text-align:left}
+button#prochaine{order:3;flex-basis:100%;width:auto}
+#nouveautes{order:4;flex-basis:100%}
 .grille{display:none}
 .liste-cal{display:block}
 #calendrier{padding:8px}
@@ -136,10 +143,22 @@ button#prochaine{max-width:none}
 <body>
 
 <header>
+<div class="marque">
 <img class="logo-dojo" src="logo-dojo.png" alt="Seiryukan kyudo" onerror="this.remove()">
 <h1>Seiryukan — Laboratoire</h1>
+</div>
+<button class="cache" id="prochaine" title="Voir le calendrier du mois"></button>
+<section id="nouveautes" class="cache">
+<button class="tn" id="btnNouveautes" aria-expanded="true" aria-controls="listeNouveautes" title="Afficher ou masquer les derniers ajouts">
+<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Derniers ajouts <span class="q" id="nbNouveautes"></span>
+</button>
+<ul id="listeNouveautes"></ul>
+</section>
+<div class="compte">
 <span class="qui cache" id="qui"></span>
 <button class="cache" id="btnDeco">Se déconnecter</button>
+</div>
 </header>
 
 <p id="chargement" class="vide" style="text-align:center">Chargement…</p>
@@ -167,17 +186,6 @@ button#prochaine{max-width:none}
 </section>
 
 <!-- Portail -->
-<!-- Bandeau : derniers ajouts à gauche, prochaine séance à droite -->
-<div id="bandeau">
-<section id="nouveautes" class="cache">
-<button class="tn" id="btnNouveautes" aria-expanded="true" aria-controls="listeNouveautes" title="Afficher ou masquer les derniers ajouts">
-<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-Derniers ajouts <span class="q" id="nbNouveautes"></span>
-</button>
-<ul id="listeNouveautes"></ul>
-</section>
-<button class="cache" id="prochaine" title="Voir le calendrier du mois"></button>
-</div>
 
 <section id="portail" class="cache">
 <nav id="toc"></nav>
@@ -346,7 +354,7 @@ return '<a class="' + classe + '" data-code="' + esc(t.code) + '"><span>' + esc(
 
 function dessinerToc(){
 var fermes = lireReglage(CLE_TOC_FERMES, []);
-var h = '<div class="titre-toc">Table des matières</div>';
+var h = '';
 racines().forEach(function(r){
 var sous = enfants(r.code);
 var ferme = sous.length > 0 && fermes.indexOf(r.code) >= 0;
@@ -417,8 +425,8 @@ if (d.voir) boutons += '<button data-voir="' + i + '">Voir</button> ';
 if (d.ouvrir) boutons += '<a class="bouton" target="_blank" rel="noopener" href="' + esc(d.ouvrir) + '">' +
 (d.externe ? 'Ouvrir le lien' : 'Ouvrir / télécharger') + '</a>';
 var sous = d.remarque ? esc(d.remarque) : '';
-return '<div class="doc"><div class="info">' + iconeType(d) + '<span class="t">' + esc(d.titre) + '</span>' +
-(sous ? '<span class="s">' + sous + '</span>' : '') + '</div>' + badge + boutons + '</div>';
+return '<div class="doc"><div class="info">' + iconeType(d) + '<span class="txt"><span class="t">' + esc(d.titre) + '</span>' +
+(sous ? '<span class="s">' + sous + '</span>' : '') + '</span></div>' + badge + boutons + '</div>';
 }).join('');
 Array.prototype.forEach.call($('liste').querySelectorAll('[data-voir]'), function(b){
 b.onclick = function(){ var d = docs[Number(b.getAttribute('data-voir'))]; voir(d); };
