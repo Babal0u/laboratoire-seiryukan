@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seiryukan — Laboratoire</title>
 <style>
-:root{--largeur:none;--entete:#fbfaf6;--encart:#fbf1e7;--encartb:#efdcc8;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
+:root{--largeur:none;--entete:#fbfaf6;--encart:#fbf1e7;--encartb:#efdcc8;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--att:#8a5a0b;--attf:#fbf0dc;}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
 header{background:var(--entete);padding:14px 0;border-bottom:2px solid var(--encartb)}
@@ -69,7 +69,6 @@ button#btnNouveautes:hover{background:#f5e3d1}
 #nouveautes a{color:var(--txt);cursor:pointer;text-decoration:underline;text-decoration-color:var(--ligne)}
 #nouveautes a:hover{text-decoration-color:var(--txt2)}
 #nouveautes .q{color:var(--txt2)}
-main .fil{display:none}
 .entete{margin-bottom:14px}
 .doc{background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;margin-bottom:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .doc .info{flex:1;min-width:200px;display:flex;align-items:center;column-gap:10px}
@@ -80,7 +79,6 @@ main .fil{display:none}
 .doc button,.doc .bouton{padding:4px 12px;font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:6px}
 .badge.lecture{background:var(--attf);color:var(--att)}
-.badge.dl{background:var(--okf);color:var(--ok)}
 .vide{color:var(--txt2);font-size:15px;padding:20px 0}
 .avertissement{background:var(--encart);border:1px solid var(--encartb);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.5}
 /* Prochaine séance */
@@ -202,7 +200,6 @@ Derniers ajouts <span class="q" id="nbNouveautes"></span>
 <div class="entete">
 <div class="titres">
 <h2 id="titreSection"></h2>
-<div class="fil" id="fil"></div>
 </div>
 <label class="tri" id="blocTri">Trier par :
 <select id="tri">
@@ -242,11 +239,9 @@ Derniers ajouts <span class="q" id="nbNouveautes"></span>
 var ADRESSE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxIcoSxwHwD7bWc5J-XzikU4oTrARUCOL4qdWWlOAfP3FepelMZl5A0ryjMezUDe6gW/exec';
 /* ================================================================================================================= */
 
-var DEMO = !/(^|\.)github\.io$/i.test(location.hostname);
 var CLE = 'portailKyudoJeton';
 var CLE_TRI = 'portailKyudoTri';
 var CLE_NOUV_FERME = 'portailKyudoNouveautesFermees';
-var CLE_TOC_FERMES = 'portailKyudoRubriquesFermees';
 var CHEVRON = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lireReglage(cle, defaut){ try { var v = localStorage.getItem(cle); return v === null ? defaut : JSON.parse(v); } catch(e){ return defaut; } }
 function ecrireReglage(cle, v){ try { localStorage.setItem(cle, JSON.stringify(v)); } catch(e){} }
@@ -254,6 +249,7 @@ var NB_NOUVEAUTES_TEL = 5; /* sur téléphone : nombre de lignes dans « Dernier
 var jeton = null, donnees = null, courant = null;
 
 function $(id){ return document.getElementById(id); }
+function tous(sel, dans){ return Array.prototype.slice.call((dans || document).querySelectorAll(sel)); }
 function montrer(id, oui){ $(id).classList.toggle('cache', !oui); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lireJeton(){ try { return localStorage.getItem(CLE); } catch(e){ return null; } }
@@ -262,7 +258,6 @@ function message(t, erreur){ $('msg').textContent = t || ''; $('msg').classList.
 /* Appel au script Google, sans les cookies des comptes Google du navigateur. */
 function appel(action, params){
 params = params || {}; params.action = action;
-if (DEMO) return Promise.resolve(demoReponse(action, params));
 return fetch(ADRESSE_SCRIPT, {
 method: 'POST', credentials: 'omit', redirect: 'follow',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -337,7 +332,7 @@ chargerCalendrier();
 var premier = racines()[0];
 if (premier) choisir(premier.code, false, true);
 else {
-$('titreSection').textContent = ''; $('fil').textContent = '';
+$('titreSection').textContent = '';
 $('liste').innerHTML = '<div class="vide">Aucun document n\'est disponible pour vous pour le moment.</div>';
 }
 }).catch(echec);
@@ -398,49 +393,46 @@ else VIE_DOJO.forEach(function(v){
 h += '<div class="ligne-racine"><span class="chevron"></span><a class="racine" data-vie="' + v.cle + '"><span>' + esc(v.titre) + '</span></a></div>';
 });
 $('toc').innerHTML = h;
-Array.prototype.forEach.call($('toc').querySelectorAll('a[data-code]'), function(a){
+tous('a[data-code]', $('toc')).forEach(function(a){
 a.onclick = function(){ choisir(a.getAttribute('data-code'), true); };
 });
-Array.prototype.forEach.call($('toc').querySelectorAll('a[data-vie]'), function(a){
+tous('a[data-vie]', $('toc')).forEach(function(a){
 a.onclick = function(){ choisirVie(a.getAttribute('data-vie')); };
 });
-Array.prototype.forEach.call($('toc').querySelectorAll('button[data-bascule]'), function(b){
+tous('button[data-bascule]', $('toc')).forEach(function(b){
 b.onclick = function(){ basculerRubrique(b.getAttribute('data-bascule')); };
 });
 }
 
-/* Replie ou déplie une rubrique principale (ouvrir : true / false pour forcer). Le choix est retenu sur l'appareil. */
+/* Replie ou déplie une rubrique principale (ouvrir : true / false pour forcer). */
 function basculerRubrique(code, ouvrir){
 var g = null;
-Array.prototype.forEach.call($('toc').querySelectorAll('[data-groupe]'), function(x){ if (x.getAttribute('data-groupe') === code) g = x; });
+tous('[data-groupe]', $('toc')).forEach(function(x){ if (x.getAttribute('data-groupe') === code) g = x; });
 if (!g || !g.querySelector('.enfants')) return;
 var fermer = (ouvrir === undefined) ? !g.classList.contains('ferme') : !ouvrir;
 g.classList.toggle('ferme', fermer);
 g.querySelector('button.chevron').setAttribute('aria-expanded', String(!fermer));
-var fermes = lireReglage(CLE_TOC_FERMES, []).filter(function(c){ return c !== code; });
-if (fermer) fermes.push(code);
-ecrireReglage(CLE_TOC_FERMES, fermes);
 }
 
-/* Sections « Vie du dôjô » : pour l'instant, une page d'attente. */
+/* Vie du dôjô sans lignes VIE dans l'onglet Sommaire : pages d'attente. */
 var VIE_DOJO = [
 { cle: 'taikai', titre: 'Résultats des taikai' },
 { cle: 'shinsa', titre: 'Résultats des shinsa' },
 { cle: 'thematiques', titre: 'Séances thématiques' },
 { cle: 'yuzu', titre: 'Billets de Yuzu' }
 ];
+function pageAttente(titre){
+$('titreSection').textContent = titre;
+montrer('blocTri', false);
+$('liste').innerHTML = '<div class="vide">Cette section arrive bientôt.</div>';
+if (window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+}
 function choisirVie(cle){
 var v = VIE_DOJO.filter(function(x){ return x.cle === cle; })[0];
 if (!v) return;
 courant = null;
-Array.prototype.forEach.call($('toc').querySelectorAll('a'), function(a){
-a.classList.toggle('actif', a.getAttribute('data-vie') === cle);
-});
-$('titreSection').textContent = v.titre;
-$('fil').textContent = '';
-montrer('blocTri', false);
-$('liste').innerHTML = '<div class="vide">Cette section arrive bientôt.</div>';
-if (window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+tous('a', $('toc')).forEach(function(a){ a.classList.toggle('actif', a.getAttribute('data-vie') === cle); });
+pageAttente(v.titre);
 }
 
 /* Texte affiché en haut d'une section. Clé = titre de la section (en minuscules) ou son code. */
@@ -455,22 +447,20 @@ var sous = enfants(code);
 if (sous.length) { choisir(sous[0].code, defiler, sansOuvrir); return; }
 }
 courant = code;
-montrer('blocTri', true);
 var c = codes(), t = c[code];
 var racine = t;
 while (racine && racine.parent && c[racine.parent] && racine.parent !== CODE_VIE) racine = c[racine.parent];
 if (racine && racine.code !== code && !sansOuvrir) basculerRubrique(racine.code, true);
-Array.prototype.forEach.call($('toc').querySelectorAll('a'), function(a){
+tous('a', $('toc')).forEach(function(a){
 a.classList.toggle('actif', a.getAttribute('data-code') === code);
 });
 $('titreSection').textContent = t.titre;
-var fil = [], p = c[t.parent];
-while (p) { fil.unshift(p.titre); p = c[p.parent]; }
-$('fil').textContent = fil.length ? fil.join(' › ') + ' › ' + t.titre : '';
 
 var docs = trierDocs(docsDe(code));
 var texteNote = AVERTISSEMENTS[code] || AVERTISSEMENTS[String(t.titre).trim().toLowerCase()];
 var note = texteNote ? '<div class="avertissement">' + esc(texteNote) + '</div>' : '';
+if (!docs.length && t.parent === CODE_VIE && !note) { pageAttente(t.titre); return; }
+montrer('blocTri', docs.length > 0);
 if (!docs.length) { $('liste').innerHTML = note + '<div class="vide">Aucun document disponible dans cette section pour le moment.</div>'; return; }
 $('liste').innerHTML = note + docs.map(function(d, i){
 var badge = (d.externe || d.telechargement) ? '' : '<span class="badge lecture">Lecture seule</span>';
@@ -482,7 +472,7 @@ var sous = d.remarque ? esc(d.remarque) : '';
 return '<div class="doc"' + (d.ajoute ? ' title="Ajouté le ' + esc(dateFr(d.ajoute)) + '"' : '') + '><div class="info">' + iconeType(d) + '<span class="txt"><span class="t">' + esc(d.titre) + '</span>' +
 (sous ? '<span class="s">' + sous + '</span>' : '') + '</span></div>' + badge + boutons + '</div>';
 }).join('');
-Array.prototype.forEach.call($('liste').querySelectorAll('[data-voir]'), function(b){
+tous('[data-voir]', $('liste')).forEach(function(b){
 b.onclick = function(){ var d = docs[Number(b.getAttribute('data-voir'))]; voir(d); };
 });
 /* Sur téléphone, la liste est sous la table des matières : on y descend après un clic. */
@@ -544,7 +534,7 @@ var section = d.sujets.filter(function(s){ return c[s]; })[0];
 return '<li title="Ajouté le ' + esc(dateFr(d.ajoute)) + '">' + esc(dateFr(d.ajoute).slice(0, 5)) + ' — <a data-i="' + i + '"><em>' + esc(d.titre) + '</em></a>' +
 ' <span class="q">dans ' + esc(cheminSection(section)) + '</span></li>';
 }).join('');
-Array.prototype.forEach.call($('listeNouveautes').querySelectorAll('a'), function(a){
+tous('a', $('listeNouveautes')).forEach(function(a){
 a.onclick = function(){
 var d = recents[Number(a.getAttribute('data-i'))];
 choisir(d.sujets.filter(function(s){ return c[s]; })[0], true);
@@ -699,70 +689,8 @@ montrer('visionneuse', true);
 $('btnFermer').onclick = function(){ $('cadre').src = 'about:blank'; montrer('visionneuse', false); };
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('btnFermer').click(); });
 
-/* ---------- Aperçu avec des données d'exemple ----------
-   Hors de GitHub (aperçu de Claude, fichier ouvert sur l'ordinateur), la page s'affiche connectée,
-   avec des données fictives, sans contacter Google. Sur github.io, rien ne change. */
-function demoIso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-function demoSvg(c){ return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + c + '</svg>'); }
-var DEMO_LOGOS = {
-cible: demoSvg('<circle cx="32" cy="32" r="27" fill="none" stroke="#111" stroke-width="7"/><circle cx="32" cy="32" r="14" fill="none" stroke="#111" stroke-width="6"/><circle cx="32" cy="32" r="5" fill="#111"/>'),
-kimono: demoSvg('<path d="M20 8h24l14 12-8 8-6-5v35H20V23l-6 5-8-8z" fill="#e8798f" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M26 8l6 12 6-12M20 34h24" stroke="#222" stroke-width="3" fill="none"/>'),
-croix: demoSvg('<path d="M12 12l40 40M52 12L12 52" stroke="#c0161c" stroke-width="11" stroke-linecap="round"/>'),
-stage: demoSvg('<rect x="8" y="12" width="48" height="44" rx="6" fill="none" stroke="#7a2e1d" stroke-width="5"/><path d="M8 24h48M20 6v12M44 6v12" stroke="#7a2e1d" stroke-width="5" stroke-linecap="round"/>')
-};
-function demoSeance(type, texte, logo, auto, annulee, com){ return { type: type, texte: texte, logo: DEMO_LOGOS[logo], auto: auto, annulee: annulee, commentaire: com || '' }; }
-function demoJour(d){
-var j = d.getDay(), rang = Math.ceil(d.getDate() / 7);
-if (j === 4 && rang === 4) return [demoSeance('Annulée', 'Pas de séance', 'croix', false, true, '')];
-if (j === 6 && rang === 3) return [demoSeance('Stage', 'Stage', 'stage', false, false, 'Stage d\'hiver')];
-if ((j === 1 || j === 4) && rang === 1) return [demoSeance('Kimono', 'Kimono', 'kimono', false, false, '')];
-if (j === 1 || j === 4) return [demoSeance('Ordinaire', 'Séance ordinaire', 'cible', true, false, '')];
-return [];
-}
-function demoLibelle(d){ return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_FR[d.getMonth()]; }
-function demoReponse(action, q){
-var auj = new Date(); auj.setHours(12, 0, 0, 0);
-var ilya = function(n){ var d = new Date(auj); d.setDate(d.getDate() - n); return demoIso(d); };
-if (action === 'chargerPortail') return { ok: true, nom: 'Aperçu', toc: [
-{ code: 'tec', parent: '', titre: 'Technique du tir', ordre: 1 }, { code: 'tec-kin', parent: 'tec', titre: 'Kiné-Anat-Psy-Etc.', ordre: 1 },
-{ code: 'sha', parent: '', titre: 'Sharei', ordre: 2 },
-{ code: 'cul', parent: '', titre: 'Culture du kyudo', ordre: 3 }, { code: 'cul-pre', parent: 'cul', titre: 'Presse', ordre: 1 },
-{ code: 'vie', parent: '', titre: 'Vie du dôjô', ordre: 99 },
-{ code: 'vie-tai', parent: 'vie', titre: 'Résultats des taikai', ordre: 1 }, { code: 'vie-shi', parent: 'vie', titre: 'Résultats des shinsa', ordre: 2 },
-{ code: 'vie-the', parent: 'vie', titre: 'Séances thématiques', ordre: 3 }, { code: 'vie-yuz', parent: 'vie', titre: 'Billets de Yuzu', ordre: 4 }
-], docs: [
-{ titre: 'La respiration en kyudo', type: 'PDF', sujets: ['tec-kin'], voir: 'about:blank', ouvrir: 'about:blank', telechargement: true, ajoute: ilya(1) },
-{ titre: 'Muscler son dos', type: 'Vidéo', sujets: ['tec-kin'], voir: 'about:blank', ouvrir: '', telechargement: false, ajoute: ilya(3) },
-{ titre: 'Principes d\'équilibre', type: 'Lien', sujets: ['tec-kin'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(5) },
-{ titre: 'Entrée et sortie en sharei', type: 'Vidéo', sujets: ['sha'], voir: 'about:blank', ouvrir: 'about:blank', telechargement: true, ajoute: ilya(2), remarque: 'Animation' },
-{ titre: 'Billet n° 1', type: 'PDF', sujets: ['vie-yuz'], voir: 'about:blank', ouvrir: 'about:blank', telechargement: true, ajoute: ilya(7) },
-{ titre: 'Photo du dojo', type: 'Image', sujets: ['sha'], voir: 'about:blank', ouvrir: '', telechargement: false, ajoute: ilya(8) },
-{ titre: 'Kyudo Magazine 1', type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(4) },
-{ titre: 'Kyudo Magazine 2', type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(6) }
-].concat([3,4,5,6,7,8,9,10,11,12].map(function(n){ return { titre: 'Kyudo Magazine ' + n, type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(6 + n) }; })) };
-if (action === 'calendrier') {
-var a = Number(q.annee) || auj.getFullYear(), m = Number(q.mois) || (auj.getMonth() + 1), jours = [], d = new Date(a, m - 1, 1, 12);
-while (d.getMonth() === m - 1) { var s = demoJour(d); if (s.length) jours.push({ date: demoIso(d), libelle: demoLibelle(d), seances: s }); d.setDate(d.getDate() + 1); }
-var p = null, sans = [], x = new Date(auj);
-for (var i = 0; i < 90 && !p; i++, x.setDate(x.getDate() + 1)) {
-var sx = demoJour(x), act = sx.filter(function(e){ return !e.annulee; });
-if (act.length) p = { date: demoIso(x), libelle: demoLibelle(x), seances: act, sansSeance: sans };
-else if (sx.length) sans.push({ date: demoIso(x), libelle: demoLibelle(x) });
-}
-return { ok: true, prochaine: p, mois: { annee: a, mois: m, nom: MOIS_FR[m - 1], jours: jours } };
-}
-return { ok: true };
-}
-if (DEMO) {
-var bandeauDemo = document.createElement('div');
-bandeauDemo.textContent = 'Aperçu avec des données d\'exemple : la vraie page se trouve sur GitHub.';
-bandeauDemo.style.cssText = 'background:#7a2e1d;color:#fff;text-align:center;font-size:13px;padding:4px 8px';
-document.body.insertBefore(bandeauDemo, document.body.firstChild);
-}
-
 /* ---------- Démarrage ---------- */
-if (DEMO) { jeton = 'demo'; charger(); }
-else if (ADRESSE_SCRIPT.indexOf('/exec') < 0) {
+if (ADRESSE_SCRIPT.indexOf('/exec') < 0) {
 montrer('chargement', false); ecranConnexion();
 message('Configuration incomplète : l\'adresse du script n\'est pas renseignée dans index.html.', true);
 } else {
