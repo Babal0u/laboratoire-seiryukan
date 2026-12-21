@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seiryukan — Laboratoire</title>
 <style>
-:root{--largeur:1440px;--entete:#fbfaf6;--encart:#f6eedb;--encartb:#e6d9bb;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
+:root{--largeur:none;--entete:#fbfaf6;--encart:#f6eedb;--encartb:#e6d9bb;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
 header{background:var(--entete);padding:14px 0;border-bottom:2px solid var(--encartb)}
 header .haut{max-width:var(--largeur);margin:0 auto;padding-right:20px;display:grid;grid-template-columns:240px 280px minmax(0,1fr) auto;column-gap:20px;align-items:stretch}
-header .marque{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+header .marque{grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px}
 header .logo-dojo{height:140px;width:auto;mix-blend-mode:multiply}
 header h1{font-size:24px;font-weight:600;line-height:1.2;margin:0;text-align:center}
-header .compte{display:flex;flex-direction:column;align-items:center;gap:6px}
+header .compte{grid-column:4;display:flex;flex-direction:column;align-items:center;gap:6px}
 header h1 .ligne2{display:block}
 header .qui{font-size:13px;color:var(--txt2)}
 header .compte button{font-size:13px;padding:5px 10px}
@@ -55,7 +55,7 @@ main h2{font-size:20px;margin:0 0 4px}
 .entete .titres{flex:1;min-width:0}
 .tri{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tri select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ligne);border-radius:8px;background:var(--carte);color:var(--txt)}
-#nouveautes{min-width:0;background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px}
+#nouveautes{grid-column:3;justify-self:start;width:fit-content;max-width:100%;position:relative;min-width:0;background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px}
 #nouveautes .tn{font-size:13px;font-weight:600;margin:0 0 6px}
 button#btnNouveautes{border:0;background:none;padding:2px 6px 2px 0;display:inline-flex;align-items:center;gap:6px;color:var(--txt);cursor:pointer;border-radius:6px}
 button#btnNouveautes:hover{background:#efe3c8}
@@ -64,7 +64,7 @@ button#btnNouveautes:hover{background:#efe3c8}
 #nouveautes.ferme .tn{margin:0}
 #nouveautes.ferme ul{display:none}
 #nouveautes:not(.ferme) #nbNouveautes{display:none}
-#nouveautes ul{margin:0;padding-left:18px;font-size:12.5px}
+#nouveautes ul{margin:0;padding-left:18px;font-size:12.5px;overflow:hidden}
 #nouveautes li{margin:2px 0}
 #nouveautes a{color:var(--txt);cursor:pointer;text-decoration:underline;text-decoration-color:var(--ligne)}
 #nouveautes a:hover{text-decoration-color:var(--txt2)}
@@ -83,7 +83,7 @@ main .fil{display:none}
 .badge.dl{background:var(--okf);color:var(--ok)}
 .vide{color:var(--txt2);font-size:15px;padding:20px 0}
 /* Prochaine séance */
-button#prochaine{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;line-height:1.3}
+button#prochaine{grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--encartb);background:var(--encart);border-radius:10px;padding:10px 18px;text-align:center;white-space:normal;line-height:1.3}
 button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pl{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #prochaine .pd{font-size:14px;font-weight:600}
@@ -137,7 +137,8 @@ header .logo-dojo{height:64px}
 header h1{font-size:19px;text-align:left}
 header .compte{margin-left:auto}
 button#prochaine{order:3;flex-basis:100%}
-#nouveautes{order:4;flex-basis:100%}
+#nouveautes{order:4;flex-basis:100%;min-height:0}
+#nouveautes ul{max-height:none!important}
 .grille{display:none}
 .liste-cal{display:block}
 #calendrier{padding:8px}
@@ -239,6 +240,7 @@ Derniers ajouts <span class="q" id="nbNouveautes"></span>
 var ADRESSE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxIcoSxwHwD7bWc5J-XzikU4oTrARUCOL4qdWWlOAfP3FepelMZl5A0ryjMezUDe6gW/exec';
 /* ================================================================================================================= */
 
+var DEMO = !/(^|\.)github\.io$/i.test(location.hostname);
 var CLE = 'portailKyudoJeton';
 var CLE_TRI = 'portailKyudoTri';
 var CLE_NOUV_FERME = 'portailKyudoNouveautesFermees';
@@ -246,8 +248,7 @@ var CLE_TOC_FERMES = 'portailKyudoRubriquesFermees';
 var CHEVRON = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lireReglage(cle, defaut){ try { var v = localStorage.getItem(cle); return v === null ? defaut : JSON.parse(v); } catch(e){ return defaut; } }
 function ecrireReglage(cle, v){ try { localStorage.setItem(cle, JSON.stringify(v)); } catch(e){} }
-var NB_NOUVEAUTES = 5; /* nombre maximum de lignes dans « Derniers ajouts » */
-var JOURS_NOUVEAUTES = 30; /* un document reste dans « Derniers ajouts » pendant ce nombre de jours */
+var NB_NOUVEAUTES_TEL = 5; /* sur téléphone : nombre de lignes dans « Derniers ajouts » ; ailleurs, l'encadré se remplit */
 var jeton = null, donnees = null, courant = null;
 
 function $(id){ return document.getElementById(id); }
@@ -259,6 +260,7 @@ function message(t, erreur){ $('msg').textContent = t || ''; $('msg').classList.
 /* Appel au script Google, sans les cookies des comptes Google du navigateur. */
 function appel(action, params){
 params = params || {}; params.action = action;
+if (DEMO) return Promise.resolve(demoReponse(action, params));
 return fetch(ADRESSE_SCRIPT, {
 method: 'POST', credentials: 'omit', redirect: 'follow',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -453,9 +455,7 @@ $('fil').textContent = fil.length ? fil.join(' › ') + ' › ' + t.titre : '';
 var docs = trierDocs(docsDe(code));
 if (!docs.length) { $('liste').innerHTML = '<div class="vide">Aucun document disponible dans cette section pour le moment.</div>'; return; }
 $('liste').innerHTML = docs.map(function(d, i){
-var badge = d.externe ? '' : (d.telechargement
-? '<span class="badge dl">Téléchargeable</span>'
-: '<span class="badge lecture">Lecture seule</span>');
+var badge = (d.externe || d.telechargement) ? '' : '<span class="badge lecture">Lecture seule</span>';
 var boutons = '';
 if (d.voir) boutons += '<button data-voir="' + i + '">Voir</button> ';
 if (d.ouvrir) boutons += '<a class="bouton" target="_blank" rel="noopener" href="' + esc(d.ouvrir) + '">' +
@@ -511,11 +511,11 @@ while (t) { noms.unshift(t.titre); t = c[t.parent]; }
 return noms.join(' › ');
 }
 function dessinerNouveautes(){
-var c = codes(), limite = new Date(Date.now() - JOURS_NOUVEAUTES * 864e5).toISOString().slice(0, 10);
+var c = codes();
 var recents = donnees.docs
-.filter(function(d){ return d.ajoute && d.ajoute >= limite && d.sujets.some(function(s){ return c[s]; }); })
+.filter(function(d){ return d.ajoute && d.sujets.some(function(s){ return c[s]; }); })
 .sort(function(a, b){ return a.ajoute < b.ajoute ? 1 : a.ajoute > b.ajoute ? -1 : 0; })
-.slice(0, NB_NOUVEAUTES);
+.slice(0, window.innerWidth <= 720 ? NB_NOUVEAUTES_TEL : 80);
 if (!recents.length) { montrer('nouveautes', false); return; }
 $('listeNouveautes').innerHTML = recents.map(function(d, i){
 var section = d.sujets.filter(function(s){ return c[s]; })[0];
@@ -528,10 +528,30 @@ var d = recents[Number(a.getAttribute('data-i'))];
 choisir(d.sujets.filter(function(s){ return c[s]; })[0], true);
 };
 });
-$('nbNouveautes').textContent = '(' + recents.length + ')';
 appliquerEtatNouveautes();
 montrer('nouveautes', true);
+ajusterNouveautes();
 }
+
+/* Garde autant de lignes que l'encadré peut en montrer (en colonnes), sans couper. */
+var nbNouvVisibles = 0;
+function ajusterNouveautes(){
+var ul = $('listeNouveautes');
+var ouvert = !$('nouveautes').classList.contains('ferme') && window.innerWidth > 720;
+if (ouvert) {
+ul.style.maxHeight = '0px'; /* hauteur de la bande sans la liste */
+var place = document.querySelector('header .haut').clientHeight - ul.offsetTop - 10;
+ul.style.maxHeight = Math.max(place, 20) + 'px';
+while (ul.children.length > 1 && ul.scrollHeight > ul.clientHeight + 1) ul.removeChild(ul.lastElementChild);
+}
+if (ouvert || !nbNouvVisibles) nbNouvVisibles = ouvert ? ul.children.length : Math.min(ul.children.length, 10);
+$('nbNouveautes').textContent = '(' + nbNouvVisibles + ')';
+}
+var minuteurNouv = null;
+window.addEventListener('resize', function(){
+clearTimeout(minuteurNouv);
+minuteurNouv = setTimeout(function(){ if (donnees) dessinerNouveautes(); }, 200);
+});
 
 function appliquerEtatNouveautes(){
 var ferme = lireReglage(CLE_NOUV_FERME, false) === true;
@@ -541,6 +561,7 @@ $('btnNouveautes').setAttribute('aria-expanded', String(!ferme));
 $('btnNouveautes').onclick = function(){
 ecrireReglage(CLE_NOUV_FERME, !(lireReglage(CLE_NOUV_FERME, false) === true));
 appliquerEtatNouveautes();
+if (donnees) dessinerNouveautes();
 };
 
 /* ---------- Calendrier des séances ---------- */
@@ -582,6 +603,7 @@ return imgLogo(x) + '<span class="pt">' + esc(x.texte) + '</span>' +
 h += '<span class="pv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Calendrier</span>';
 $('prochaine').innerHTML = h;
 montrer('prochaine', true);
+if (donnees) dessinerNouveautes(); /* la hauteur de l'en-tête a pu changer */
 }
 
 /* dansListe : sur téléphone, le texte est toujours écrit ; dans la grille, la séance ordinaire et l'annulation n'ont que leur logo. */
@@ -655,8 +677,66 @@ montrer('visionneuse', true);
 $('btnFermer').onclick = function(){ $('cadre').src = 'about:blank'; montrer('visionneuse', false); };
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('btnFermer').click(); });
 
+/* ---------- Aperçu avec des données d'exemple ----------
+   Hors de GitHub (aperçu de Claude, fichier ouvert sur l'ordinateur), la page s'affiche connectée,
+   avec des données fictives, sans contacter Google. Sur github.io, rien ne change. */
+function demoIso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function demoSvg(c){ return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + c + '</svg>'); }
+var DEMO_LOGOS = {
+cible: demoSvg('<circle cx="32" cy="32" r="27" fill="none" stroke="#111" stroke-width="7"/><circle cx="32" cy="32" r="14" fill="none" stroke="#111" stroke-width="6"/><circle cx="32" cy="32" r="5" fill="#111"/>'),
+kimono: demoSvg('<path d="M20 8h24l14 12-8 8-6-5v35H20V23l-6 5-8-8z" fill="#e8798f" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M26 8l6 12 6-12M20 34h24" stroke="#222" stroke-width="3" fill="none"/>'),
+croix: demoSvg('<path d="M12 12l40 40M52 12L12 52" stroke="#c0161c" stroke-width="11" stroke-linecap="round"/>'),
+stage: demoSvg('<rect x="8" y="12" width="48" height="44" rx="6" fill="none" stroke="#7a2e1d" stroke-width="5"/><path d="M8 24h48M20 6v12M44 6v12" stroke="#7a2e1d" stroke-width="5" stroke-linecap="round"/>')
+};
+function demoSeance(type, texte, logo, auto, annulee, com){ return { type: type, texte: texte, logo: DEMO_LOGOS[logo], auto: auto, annulee: annulee, commentaire: com || '' }; }
+function demoJour(d){
+var j = d.getDay(), rang = Math.ceil(d.getDate() / 7);
+if (j === 4 && rang === 4) return [demoSeance('Annulée', 'Pas de séance', 'croix', false, true, '')];
+if (j === 6 && rang === 3) return [demoSeance('Stage', 'Stage', 'stage', false, false, 'Stage d\'hiver')];
+if ((j === 1 || j === 4) && rang === 1) return [demoSeance('Kimono', 'Kimono', 'kimono', false, false, '')];
+if (j === 1 || j === 4) return [demoSeance('Ordinaire', 'Séance ordinaire', 'cible', true, false, '')];
+return [];
+}
+function demoLibelle(d){ return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_FR[d.getMonth()]; }
+function demoReponse(action, q){
+var auj = new Date(); auj.setHours(12, 0, 0, 0);
+var ilya = function(n){ var d = new Date(auj); d.setDate(d.getDate() - n); return demoIso(d); };
+if (action === 'chargerPortail') return { ok: true, nom: 'Aperçu', toc: [
+{ code: 'tec', parent: '', titre: 'Technique du tir', ordre: 1 }, { code: 'tec-kin', parent: 'tec', titre: 'Kiné-Anat-Psy-Etc.', ordre: 1 },
+{ code: 'sha', parent: '', titre: 'Sharei', ordre: 2 },
+{ code: 'cul', parent: '', titre: 'Culture du kyudo', ordre: 3 }, { code: 'cul-pre', parent: 'cul', titre: 'Presse', ordre: 1 }
+], docs: [
+{ titre: 'La respiration en kyudo', type: 'PDF', sujets: ['tec-kin'], voir: 'about:blank', ouvrir: 'about:blank', telechargement: true, ajoute: ilya(1) },
+{ titre: 'Muscler son dos', type: 'Vidéo', sujets: ['tec-kin'], voir: 'about:blank', ouvrir: '', telechargement: false, ajoute: ilya(3) },
+{ titre: 'Principes d\'équilibre', type: 'Lien', sujets: ['tec-kin'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(5) },
+{ titre: 'Entrée et sortie en sharei', type: 'Vidéo', sujets: ['sha'], voir: 'about:blank', ouvrir: 'about:blank', telechargement: true, ajoute: ilya(2), remarque: 'Animation' },
+{ titre: 'Photo du dojo', type: 'Image', sujets: ['sha'], voir: 'about:blank', ouvrir: '', telechargement: false, ajoute: ilya(8) },
+{ titre: 'Kyudo Magazine 1', type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(4) },
+{ titre: 'Kyudo Magazine 2', type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(6) }
+].concat([3,4,5,6,7,8,9,10,11,12].map(function(n){ return { titre: 'Kyudo Magazine ' + n, type: 'Lien', sujets: ['cul-pre'], externe: true, ouvrir: 'about:blank', telechargement: true, ajoute: ilya(6 + n) }; })) };
+if (action === 'calendrier') {
+var a = Number(q.annee) || auj.getFullYear(), m = Number(q.mois) || (auj.getMonth() + 1), jours = [], d = new Date(a, m - 1, 1, 12);
+while (d.getMonth() === m - 1) { var s = demoJour(d); if (s.length) jours.push({ date: demoIso(d), libelle: demoLibelle(d), seances: s }); d.setDate(d.getDate() + 1); }
+var p = null, sans = [], x = new Date(auj);
+for (var i = 0; i < 90 && !p; i++, x.setDate(x.getDate() + 1)) {
+var sx = demoJour(x), act = sx.filter(function(e){ return !e.annulee; });
+if (act.length) p = { date: demoIso(x), libelle: demoLibelle(x), seances: act, sansSeance: sans };
+else if (sx.length) sans.push({ date: demoIso(x), libelle: demoLibelle(x) });
+}
+return { ok: true, prochaine: p, mois: { annee: a, mois: m, nom: MOIS_FR[m - 1], jours: jours } };
+}
+return { ok: true };
+}
+if (DEMO) {
+var bandeauDemo = document.createElement('div');
+bandeauDemo.textContent = 'Aperçu avec des données d\'exemple : la vraie page se trouve sur GitHub.';
+bandeauDemo.style.cssText = 'background:#7a2e1d;color:#fff;text-align:center;font-size:13px;padding:4px 8px';
+document.body.insertBefore(bandeauDemo, document.body.firstChild);
+}
+
 /* ---------- Démarrage ---------- */
-if (ADRESSE_SCRIPT.indexOf('/exec') < 0) {
+if (DEMO) { jeton = 'demo'; charger(); }
+else if (ADRESSE_SCRIPT.indexOf('/exec') < 0) {
 montrer('chargement', false); ecranConnexion();
 message('Configuration incomplète : l\'adresse du script n\'est pas renseignée dans index.html.', true);
 } else {
