@@ -479,7 +479,7 @@ if (d.voir) boutons += '<button data-voir="' + i + '">Voir</button> ';
 if (d.ouvrir) boutons += '<a class="bouton" target="_blank" rel="noopener" href="' + esc(d.ouvrir) + '">' +
 (d.externe ? 'Ouvrir le lien' : 'Ouvrir / télécharger') + '</a>';
 var sous = d.remarque ? esc(d.remarque) : '';
-return '<div class="doc"><div class="info">' + iconeType(d) + '<span class="txt"><span class="t">' + esc(d.titre) + '</span>' +
+return '<div class="doc"' + (d.ajoute ? ' title="Ajouté le ' + esc(dateFr(d.ajoute)) + '"' : '') + '><div class="info">' + iconeType(d) + '<span class="txt"><span class="t">' + esc(d.titre) + '</span>' +
 (sous ? '<span class="s">' + sous + '</span>' : '') + '</span></div>' + badge + boutons + '</div>';
 }).join('');
 Array.prototype.forEach.call($('liste').querySelectorAll('[data-voir]'), function(b){
@@ -541,7 +541,7 @@ var recents = donnees.docs
 if (!recents.length) { montrer('nouveautes', false); return; }
 $('listeNouveautes').innerHTML = recents.map(function(d, i){
 var section = d.sujets.filter(function(s){ return c[s]; })[0];
-return '<li>' + esc(dateFr(d.ajoute)) + ' — <a data-i="' + i + '"><em>' + esc(d.titre) + '</em></a>' +
+return '<li title="Ajouté le ' + esc(dateFr(d.ajoute)) + '">' + esc(dateFr(d.ajoute).slice(0, 5)) + ' — <a data-i="' + i + '"><em>' + esc(d.titre) + '</em></a>' +
 ' <span class="q">dans ' + esc(cheminSection(section)) + '</span></li>';
 }).join('');
 Array.prototype.forEach.call($('listeNouveautes').querySelectorAll('a'), function(a){
