@@ -541,7 +541,7 @@ var recents = donnees.docs
 if (!recents.length) { montrer('nouveautes', false); return; }
 $('listeNouveautes').innerHTML = recents.map(function(d, i){
 var section = d.sujets.filter(function(s){ return c[s]; })[0];
-return '<li>' + esc(dateFr(d.ajoute)) + ' — <a data-i="' + i + '">« ' + esc(d.titre) + ' »</a>' +
+return '<li>' + esc(dateFr(d.ajoute)) + ' — <a data-i="' + i + '"><em>' + esc(d.titre) + '</em></a>' +
 ' <span class="q">dans ' + esc(cheminSection(section)) + '</span></li>';
 }).join('');
 Array.prototype.forEach.call($('listeNouveautes').querySelectorAll('a'), function(a){
