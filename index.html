@@ -87,7 +87,7 @@ button#prochaine{grid-column:2;display:flex;flex-direction:column;align-items:ce
 button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pl{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #prochaine .pd{font-size:14px;font-weight:600}
-#prochaine img{width:48px;height:48px;object-fit:contain;margin-top:6px}
+#prochaine img{width:48px;height:48px;object-fit:contain;margin-top:6px;mix-blend-mode:multiply}
 #prochaine .pt{font-size:14px;font-weight:400}
 #prochaine .pc{font-size:13px;color:var(--txt2)}
 #prochaine .pa{font-size:12px;color:#a32d2d;margin-top:12px}
@@ -106,7 +106,7 @@ button#prochaine:hover .pv{border-color:var(--accent)}
 .grille .case.auj{background:#f9e4cd}
 .grille .num{font-weight:600;font-size:14px}
 .seance{margin-top:4px;overflow-wrap:anywhere}
-.seance img{width:clamp(40px, 6vh, 64px);height:clamp(40px, 6vh, 64px);object-fit:contain;display:block;margin:2px auto}
+.seance img{mix-blend-mode:multiply;width:clamp(40px, 6vh, 64px);height:clamp(40px, 6vh, 64px);object-fit:contain;display:block;margin:2px auto}
 .seance .st{font-weight:600;font-size:13.5px;line-height:1.25}
 .seance .sc{color:var(--txt2);font-size:13px;line-height:1.25}
 .seance.annulee .st{color:#a32d2d}
@@ -207,6 +207,7 @@ Derniers ajouts <span class="q" id="nbNouveautes"></span>
 <select id="tri">
 <option value="recent">Plus récent</option>
 <option value="az">A–Z</option>
+<option value="type">Type</option>
 </select>
 </label>
 </div>
@@ -491,6 +492,10 @@ function modeTri(){ try { return localStorage.getItem(CLE_TRI) || 'recent'; } ca
 function trierDocs(docs){
 var mode = modeTri();
 return docs.slice().sort(function(a, b){
+if (mode === 'type') {
+var ta = String(a.type || '').toLowerCase(), tb = String(b.type || '').toLowerCase();
+if (ta !== tb) { if (!ta) return 1; if (!tb) return -1; return ta.localeCompare(tb, 'fr'); }
+}
 if (mode === 'recent' && a.ajoute !== b.ajoute) {
 if (!a.ajoute) return 1; /* sans date : en bas */
 if (!b.ajoute) return -1;
