@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seiryukan — Laboratoire</title>
 <style>
-:root{--largeur:none;--entete:#fbfaf6;--encart:#f6eedb;--encartb:#e6d9bb;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
+:root{--largeur:none;--entete:#fbfaf6;--encart:#fbf1e7;--encartb:#efdcc8;--txt:#2b2a27;--txt2:#6b6963;--ligne:#e4e1d8;--fond:#f6f4ef;--carte:#fff;--accent:#7a2e1d;--ok:#2f6b3a;--okf:#e7f1e4;--att:#8a5a0b;--attf:#fbf0dc;}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fond);font-size:16px;line-height:1.5}
 header{background:var(--entete);padding:14px 0;border-bottom:2px solid var(--encartb)}
@@ -58,7 +58,7 @@ main h2{font-size:20px;margin:0 0 4px}
 #nouveautes{grid-column:3;justify-self:start;width:fit-content;max-width:100%;position:relative;min-width:0;background:var(--encart);border:1px solid var(--encartb);border-radius:10px;padding:10px 16px}
 #nouveautes .tn{font-size:13px;font-weight:600;margin:0 0 6px}
 button#btnNouveautes{border:0;background:none;padding:2px 6px 2px 0;display:inline-flex;align-items:center;gap:6px;color:var(--txt);cursor:pointer;border-radius:6px}
-button#btnNouveautes:hover{background:#efe3c8}
+button#btnNouveautes:hover{background:#f5e3d1}
 
 #nouveautes.ferme{align-self:start}
 #nouveautes.ferme .tn{margin:0}
@@ -88,7 +88,7 @@ button#prochaine{grid-column:2;display:flex;flex-direction:column;align-items:ce
 button#prochaine:hover{border-color:var(--txt2)}
 #prochaine .pl{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #prochaine .pd{font-size:14px;font-weight:600}
-#prochaine img{width:48px;height:48px;object-fit:contain;margin-top:6px;mix-blend-mode:multiply}
+#prochaine img{width:64px;height:64px;object-fit:contain;margin-top:6px}
 #prochaine .pt{font-size:14px;font-weight:400}
 #prochaine .pc{font-size:13px;color:var(--txt2)}
 #prochaine .pa{font-size:12px;color:#a32d2d;margin-top:12px}
@@ -104,10 +104,10 @@ button#prochaine:hover .pv{border-color:var(--accent)}
 .grille .jsem{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--txt2);padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
 .grille .case{padding:6px 4px;text-align:center;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);min-width:0}
 .grille .case.hors{background:var(--fond)}
-.grille .case.auj{background:#f9e4cd}
+.grille .case.auj{background:var(--encart);box-shadow:inset 0 0 0 2px var(--encartb)}
 .grille .num{font-weight:600;font-size:14px}
 .seance{margin-top:4px;overflow-wrap:anywhere}
-.seance img{mix-blend-mode:multiply;width:clamp(40px, 6vh, 64px);height:clamp(40px, 6vh, 64px);object-fit:contain;display:block;margin:2px auto}
+.seance img{width:clamp(56px, 10vh, 104px);height:clamp(56px, 10vh, 104px);object-fit:contain;display:block;margin:2px auto}
 .seance .st{font-weight:600;font-size:13.5px;line-height:1.25}
 .seance .sc{color:var(--txt2);font-size:13px;line-height:1.25}
 .seance.annulee .st{color:#a32d2d}
@@ -115,11 +115,11 @@ button#prochaine:hover .pv{border-color:var(--accent)}
 .seance.sans-logo .st.secours{display:block}
 .liste-cal{display:none}
 .liste-cal .lj{display:flex;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ligne)}
-.liste-cal .lj.auj{background:#f9e4cd}
+.liste-cal .lj.auj{background:var(--encart)}
 .liste-cal .ld{width:120px;flex:none;font-weight:600;font-size:14px}
 .liste-cal .ls{flex:1;display:flex;flex-wrap:wrap;gap:12px}
 .liste-cal .seance{display:flex;align-items:center;gap:8px;margin:0;text-align:left}
-.liste-cal .seance img{width:32px;height:32px;margin:0;order:-1}
+.liste-cal .seance img{width:44px;height:44px;margin:0;order:-1}
 /* Visionneuse */
 #visionneuse{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;padding:16px;z-index:10}
 #visionneuse .barre{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px}
@@ -443,9 +443,9 @@ $('liste').innerHTML = '<div class="vide">Cette section arrive bientôt.</div>';
 if (window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
 }
 
-/* Texte affiché en haut d'une section (clé = code de la section dans l'onglet Sommaire, en minuscules). */
+/* Texte affiché en haut d'une section. Clé = titre de la section (en minuscules) ou son code. */
 var AVERTISSEMENTS = {
-'vie-yuz': 'Yuzu rédige ces billets bénévolement, à partir de ses connaissances et de ses recherches personnelles. Ils offrent un éclairage culturel et linguistique sur le kyudo : à lire comme une invitation à la découverte, et non comme un enseignement ou une référence absolue.'
+'billets de yuzu': 'Yuzu rédige ces billets bénévolement, à partir de ses connaissances et de ses recherches personnelles. Ils offrent un éclairage culturel et linguistique sur le kyudo : à lire comme une invitation à la découverte, et non comme un enseignement ou une référence absolue.'
 };
 
 function choisir(code, defiler, sansOuvrir){
@@ -469,7 +469,8 @@ while (p) { fil.unshift(p.titre); p = c[p.parent]; }
 $('fil').textContent = fil.length ? fil.join(' › ') + ' › ' + t.titre : '';
 
 var docs = trierDocs(docsDe(code));
-var note = AVERTISSEMENTS[code] ? '<div class="avertissement">' + esc(AVERTISSEMENTS[code]) + '</div>' : '';
+var texteNote = AVERTISSEMENTS[code] || AVERTISSEMENTS[String(t.titre).trim().toLowerCase()];
+var note = texteNote ? '<div class="avertissement">' + esc(texteNote) + '</div>' : '';
 if (!docs.length) { $('liste').innerHTML = note + '<div class="vide">Aucun document disponible dans cette section pour le moment.</div>'; return; }
 $('liste').innerHTML = note + docs.map(function(d, i){
 var badge = (d.externe || d.telechargement) ? '' : '<span class="badge lecture">Lecture seule</span>';
@@ -630,7 +631,7 @@ if (donnees) dessinerNouveautes(); /* la hauteur de l'en-tête a pu changer */
 /* dansListe : sur téléphone, le texte est toujours écrit ; dans la grille, la séance ordinaire et l'annulation n'ont que leur logo. */
 function seancesHtml(liste, dansListe){
 return liste.map(function(s){
-var logoSeul = !dansListe && (s.auto || s.annulee);
+var logoSeul = !dansListe && s.annulee;
 var classe = 'seance' + (s.annulee ? ' annulee' : '') + (s.logo ? '' : ' sans-logo');
 var titre = s.texte + (s.commentaire ? ' : ' + s.commentaire : '');
 return '<div class="' + classe + '" title="' + esc(titre) + '">' +
