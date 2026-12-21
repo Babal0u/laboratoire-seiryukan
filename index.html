@@ -334,7 +334,7 @@ dessinerToc();
 dessinerNouveautes();
 chargerCalendrier();
 var premier = racines()[0];
-if (premier) choisir(premier.code);
+if (premier) choisir(premier.code, false, true);
 else {
 $('titreSection').textContent = ''; $('fil').textContent = '';
 $('liste').innerHTML = '<div class="vide">Aucun document n\'est disponible pour vous pour le moment.</div>';
@@ -357,13 +357,13 @@ function racines(){ var c = codes(); return donnees.toc.filter(function(t){ retu
 function enfants(code){ return donnees.toc.filter(function(t){ return t.parent === code && t.code !== code && total(t.code) > 0; }).sort(trier); }
 
 function lienToc(t, classe){
-var n = docsDe(t.code).length;
+var n = total(t.code); /* documents du dossier et de ses sous-dossiers */
 return '<a class="' + classe + '" data-code="' + esc(t.code) + '"><span>' + esc(t.titre) + '</span>' +
 (n ? '<span class="nb">' + n + '</span>' : '') + '</a>';
 }
 
 function dessinerToc(){
-var fermes = lireReglage(CLE_TOC_FERMES, []);
+var fermes = racines().map(function(r){ return r.code; }); /* à la connexion, tous les dossiers sont repliés */
 var h = '<div class="titre-toc">Ressources</div>';
 racines().forEach(function(r){
 var sous = enfants(r.code);
@@ -433,18 +433,18 @@ $('liste').innerHTML = '<div class="vide">Cette section arrive bientôt.</div>';
 if (window.innerWidth <= 720) document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
 }
 
-function choisir(code, defiler){
+function choisir(code, defiler, sansOuvrir){
 /* Section sans document propre (seulement des sous-sections) : on ouvre sa première sous-section. */
 if (!docsDe(code).length) {
 var sous = enfants(code);
-if (sous.length) { choisir(sous[0].code, defiler); return; }
+if (sous.length) { choisir(sous[0].code, defiler, sansOuvrir); return; }
 }
 courant = code;
 montrer('blocTri', true);
 var c = codes(), t = c[code];
 var racine = t;
 while (racine && racine.parent && c[racine.parent]) racine = c[racine.parent];
-if (racine && racine.code !== code) basculerRubrique(racine.code, true);
+if (racine && racine.code !== code && !sansOuvrir) basculerRubrique(racine.code, true);
 Array.prototype.forEach.call($('toc').querySelectorAll('a'), function(a){
 a.classList.toggle('actif', a.getAttribute('data-code') === code);
 });
