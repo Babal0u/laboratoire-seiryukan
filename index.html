@@ -246,6 +246,7 @@ var CHEVRON = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true
 function lireReglage(cle, defaut){ try { var v = localStorage.getItem(cle); return v === null ? defaut : JSON.parse(v); } catch(e){ return defaut; } }
 function ecrireReglage(cle, v){ try { localStorage.setItem(cle, JSON.stringify(v)); } catch(e){} }
 var NB_NOUVEAUTES_TEL = 5; /* sur téléphone : nombre de lignes dans « Derniers ajouts » ; ailleurs, l'encadré se remplit */
+var JOURS_NOUVEAUTES = 30; /* un document reste dans « Derniers ajouts » pendant ce nombre de jours */
 var jeton = null, donnees = null, courant = null;
 
 function $(id){ return document.getElementById(id); }
@@ -523,9 +524,9 @@ while (t) { noms.unshift(t.titre); t = c[t.parent]; }
 return noms.join(' › ');
 }
 function dessinerNouveautes(){
-var c = codes();
+var c = codes(), limite = new Date(Date.now() - JOURS_NOUVEAUTES * 864e5).toISOString().slice(0, 10);
 var recents = donnees.docs
-.filter(function(d){ return d.ajoute && d.sujets.some(function(s){ return c[s]; }); })
+.filter(function(d){ return d.ajoute && d.ajoute >= limite && d.sujets.some(function(s){ return c[s]; }); })
 .sort(function(a, b){ return a.ajoute < b.ajoute ? 1 : a.ajoute > b.ajoute ? -1 : 0; })
 .slice(0, window.innerWidth <= 720 ? NB_NOUVEAUTES_TEL : 80);
 if (!recents.length) { montrer('nouveautes', false); return; }
